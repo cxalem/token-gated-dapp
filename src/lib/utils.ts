@@ -1,6 +1,6 @@
 import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
-import { TierType } from './config'
+import type { TierType } from './types'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -67,4 +67,23 @@ export function capitalize(str: string): string {
 
 export function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+export function isValidSolanaAddress(address: string): boolean {
+  return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)
+}
+
+export function timestampToMs(value: string | number | null | undefined): number | undefined {
+  if (value == null) return undefined
+  const n = typeof value === 'number' ? value : parseInt(value, 10)
+  if (!Number.isFinite(n)) return undefined
+  // Heuristic: if less than 1 trillion, assume seconds
+  return n < 1_000_000_000_000 ? n * 1000 : n
+}
+
+export function findAttributeValue(
+  attributes: Array<{ trait_type?: string | null; key?: string | null; value?: string | number | null }> | undefined,
+  key: string,
+): string | number | null | undefined {
+  return attributes?.find((a) => a?.trait_type === key || a?.key === key)?.value
 }

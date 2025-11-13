@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { TIER_INFO, TierType } from '@/lib/config'
+import { TIER_INFO } from '@/lib/config'
+import type { TierType } from '@/lib/types'
 import Link from 'next/link'
 
 function TierCard({ tier }: { tier: TierType }) {

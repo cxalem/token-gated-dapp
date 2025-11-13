@@ -1,6 +1,7 @@
 import { NextResponse, NextRequest } from 'next/server'
 import { paymentMiddleware } from 'x402-next'
-import { TIER_INFO, TierType } from './lib/config'
+import { TIER_INFO } from './lib/config'
+import type { TierType } from './lib/types'
 
 export const middleware = (request: NextRequest) => {
   const tier = request.nextUrl.pathname.split('/').pop() as TierType

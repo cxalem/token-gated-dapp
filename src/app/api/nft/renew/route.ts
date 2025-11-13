@@ -3,7 +3,7 @@ import bs58 from 'bs58'
 import { renewMembershipNFT, canRenewNFT } from '@/lib/update-nft'
 import { verifyWalletSignature } from '@/lib/solana-auth'
 import { verifySpecificNFT } from '@/lib/verify-nft'
-import { type TierType } from '@/lib/config'
+import type { TierType } from '@/lib/types'
 
 export async function POST(request: NextRequest) {
   try {

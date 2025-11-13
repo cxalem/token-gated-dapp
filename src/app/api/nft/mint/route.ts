@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import bs58 from 'bs58'
 import { mintMembershipNFT, canMintNFT } from '@/lib/mint-nft'
 import { verifyWalletSignature } from '@/lib/solana-auth'
-import { type TierType } from '@/lib/config'
+import type { TierType } from '@/lib/types'
 
 export async function POST(request: NextRequest) {
   try {

@@ -7,7 +7,8 @@ import {
   createSignerFromKeypair,
   signerIdentity,
 } from '@metaplex-foundation/umi'
-import { TIER_COLLECTIONS, TIER_INFO, EXPIRATION_PERIODS, type TierType } from './config'
+import { TIER_COLLECTIONS, TIER_INFO, EXPIRATION_PERIODS } from './config'
+import type { TierType } from './types'
 import { verifyNFTAccess } from './verify-nft'
 
 function parsePrivateKey(key: string): Uint8Array {
@@ -111,13 +112,9 @@ export async function canMintNFT(
         }
       }
     }
-
-    // User has no NFT for this tier - they can mint
     return { canMint: true }
   } catch (error) {
     console.error('Can mint check error:', error)
-    // If verification fails (e.g. API timeout), don't allow minting
-    // This prevents duplicate mints when the API is having issues
     const errorMessage = error instanceof Error ? error.message : 'Unknown error'
     return { 
       canMint: false, 

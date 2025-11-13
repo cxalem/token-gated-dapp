@@ -6,7 +6,8 @@ import {
   createSignerFromKeypair,
   signerIdentity,
 } from '@metaplex-foundation/umi'
-import { EXPIRATION_PERIODS, type TierType } from './config'
+import { EXPIRATION_PERIODS } from './config'
+import type { TierType } from './types'
 
 function parsePrivateKey(key: string): Uint8Array {
   try {

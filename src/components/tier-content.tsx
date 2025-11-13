@@ -4,15 +4,7 @@ import { useSolana } from '@/components/solana/use-solana'
 import { useNFTVerification } from '@/hooks/use-nft-verification'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import type { TierType } from '@/lib/config'
-
-type TierConfig = {
-  name: string
-  price: string
-  duration: number
-  color: string
-  features: readonly string[]
-}
+import type { TierType, TierConfig } from '@/lib/types'
 
 function TierPageContent({
   tier,

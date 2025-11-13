@@ -1,5 +1,6 @@
 import { TierPageContent } from '@/components/tier-content'
-import { TIER_INFO, type TierType } from '@/lib/config'
+import { TIER_INFO } from '@/lib/config'
+import type { TierType } from '@/lib/types'
 import { notFound } from 'next/navigation'
 
 const VALID_TIERS = ['bronze', 'silver', 'gold'] as const

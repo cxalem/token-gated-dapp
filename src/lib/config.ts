@@ -51,16 +51,6 @@ export const EXPIRATION_PERIODS = {
 
 export const GRACE_PERIOD = 7 * 24 * 60 * 60 * 1000
 
-export type TierType = keyof typeof TIER_COLLECTIONS
-
-export interface NFTWithExpiration {
-  tier: TierType
-  assetId: string
-  expiresAt: number
-  isExpired: boolean
-  isExpiringSoon: boolean
-  gracePeriodActive: boolean
-  issuedAt?: number
-  renewedAt?: number
-}
+// Re-export types from centralized types file
+export type { TierType, NFTWithExpiration } from './types'
 
