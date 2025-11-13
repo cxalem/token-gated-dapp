@@ -5,11 +5,10 @@ import { useNFTVerification } from '@/hooks/use-nft-verification'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { TierType, TierConfig } from '@/lib/types'
-import { TIER_INFO } from '@/lib/config'
+import { TIER_INFO, TIER_ORDER } from '@/lib/config'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-
-const TIER_ORDER: TierType[] = ['bronze', 'silver', 'gold']
+import { formatDate, getDaysUntilExpiration } from '@/lib/utils'
 
 function RenewContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierConfig }) {
   const { account, renewNFT } = useSolana()
@@ -55,19 +54,6 @@ function RenewContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierCo
     router.push(`/buy/${upgradeTier}`)
   }
 
-  const formatDate = (timestamp: number) => {
-    return new Date(timestamp).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    })
-  }
-
-  const getDaysRemaining = (expiresAt: number) => {
-    const days = Math.floor((expiresAt - Date.now()) / (1000 * 60 * 60 * 24))
-    return days
-  }
-
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-4xl mx-auto">
@@ -110,7 +96,7 @@ function RenewContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierCo
                 {!membership.hasExpired && (
                   <div className="mb-6 p-3 bg-blue-500/10 text-blue-600 rounded-lg">
                     <p className="text-sm">
-                      ⏱️ {getDaysRemaining(membership.nft.expiresAt)} days remaining. Renew now to preserve your
+                      {getDaysUntilExpiration(membership.nft.expiresAt)} days remaining. Renew now to preserve your
                       remaining time!
                     </p>
                   </div>

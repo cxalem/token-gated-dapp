@@ -16,7 +16,7 @@ export function ClusterDropdown() {
   const { clusters, setCluster } = useWalletUiCluster()
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">{cluster.label}</Button>
       </DropdownMenuTrigger>

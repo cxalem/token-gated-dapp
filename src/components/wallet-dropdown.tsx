@@ -42,7 +42,7 @@ function WalletDropdownItem({ wallet }: { wallet: UiWallet }) {
 function WalletDropdown() {
   const { account, connected, copy, disconnect, wallet, wallets } = useWalletUi()
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="cursor-pointer">
           {wallet?.icon ? <WalletAvatar wallet={wallet} /> : null}

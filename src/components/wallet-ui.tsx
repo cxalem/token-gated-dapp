@@ -8,7 +8,7 @@ import { ClusterDropdown } from '@/components/cluster-dropdown'
 function WalletUI() {
   const { account } = useSolana()
   return (
-    <div className="flex gap-4">
+    <div className="relative flex gap-4">
       <ClusterDropdown />
       {account ? <WalletDisconnect /> : <WalletDropdown />}
     </div>

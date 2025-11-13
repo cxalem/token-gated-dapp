@@ -1,38 +1,26 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { TIER_INFO } from '@/lib/config'
-import type { TierType } from '@/lib/types'
-import Link from 'next/link'
-
-function TierCard({ tier }: { tier: TierType }) {
-  return (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold">{TIER_INFO[tier].name}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4 justify-between h-full">
-        <div>
-          {TIER_INFO[tier].features.map((feature, index) => (
-            <p key={index} className="flex flex-col gap-2">
-              <span>{feature}</span>
-            </p>
-          ))}
-        </div>
-        <p className="text-sm text-muted-foreground">{TIER_INFO[tier].price}</p>
-        <Link
-          href={`/buy/${tier}`}
-          className="bg-primary text-center text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 duration-300"
-        >
-          Buy Now
-        </Link>
-      </CardContent>
-    </Card>
-  )
-}
+import { TierCard } from '@/components/tier-card'
+import { Separator } from '@radix-ui/react-dropdown-menu'
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center my-12 gap-4">
-      <div className="flex mx-auto flex-col md:flex-row gap-4 w-full md:justify-center">
+    <div className="flex flex-col items-center my-12 gap-10 max-w-7xl mx-auto">
+      <div className="flex w-full items-center gap-6">
+        <h1 className="text-6xl uppercase font-bold max-w-xl">Token Gated Membership App</h1>
+        <div className="max-w-2xl space-y-3">
+          <p className="text-muted-foreground text-lg">
+            An educational Next.js template demonstrating NFT-based access control on Solana. Purchase a membership tier
+            to receive a Metaplex Core NFT that grants time-limited access to exclusive content.
+          </p>
+          <p className="text-muted-foreground text-sm">
+            Features wallet authentication via message signing, automatic expiration tracking, membership renewals, and
+            seamless payment integration. Built with Next.js 15, TypeScript, and the Wallet Standard.
+          </p>
+        </div>
+      </div>
+
+      <Separator className="w-full h-px bg-gray-200/10" />
+
+      <div className="flex mx-auto flex-col md:flex-row gap-4 w-full md:justify-between">
         <TierCard tier="bronze" />
         <TierCard tier="silver" />
         <TierCard tier="gold" />

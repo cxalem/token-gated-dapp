@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`antialiased px-10`}>
+      <body className={`relative px-10`}>
         <AppProviders>
           <nav className='flex justify-between items-center py-4'>
             <Link href="/" className='text-xl font-bold'>Token Gated Dapp</Link>

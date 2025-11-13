@@ -1,15 +1,7 @@
-function getRequiredEnv(key: string): string {
-  const value = process.env[key]
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${key}`)
-  }
-  return value
-}
-
 export const TIER_COLLECTIONS = {
-  bronze: getRequiredEnv('NEXT_PUBLIC_BRONZE_COLLECTION'),
-  silver: getRequiredEnv('NEXT_PUBLIC_SILVER_COLLECTION'),
-  gold: getRequiredEnv('NEXT_PUBLIC_GOLD_COLLECTION'),
+  bronze: process.env.NEXT_PUBLIC_BRONZE_COLLECTION!,
+  silver: process.env.NEXT_PUBLIC_SILVER_COLLECTION!,
+  gold: process.env.NEXT_PUBLIC_GOLD_COLLECTION!,
 } as const
 
 export const TIER_INFO = {
@@ -51,6 +43,12 @@ export const EXPIRATION_PERIODS = {
 } as const
 
 export const GRACE_PERIOD = 7 * 24 * 60 * 60 * 1000
+
+/**
+ * Tier ordering from lowest to highest.
+ * Used for upgrade paths and tier comparisons.
+ */
+export const TIER_ORDER = ['bronze', 'silver', 'gold'] as const
 
 // Re-export types from centralized types file
 export type { TierType, NFTWithExpiration } from './types'
