@@ -6,19 +6,10 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import type { TierType, TierConfig } from '@/lib/types'
 
-function TierPageContent({
-  tier,
-  tierConfig,
-}: {
-  tier: TierType
-  tierConfig: TierConfig
-}) {
+function TierPageContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierConfig }) {
   const { account, mintNFT } = useSolana()
   const router = useRouter()
-  const { checking, membership, error: verifyError } = useNFTVerification(
-    account?.address,
-    tier
-  )
+  const { checking, membership, error: verifyError } = useNFTVerification(account?.address, tier)
 
   const [loading, setLoading] = useState(false)
   const [loadingMessage, setLoadingMessage] = useState<string>('')
