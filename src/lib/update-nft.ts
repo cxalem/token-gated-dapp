@@ -1,18 +1,22 @@
-import bs58 from 'bs58'
 import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 import { updatePlugin, mplCore } from '@metaplex-foundation/mpl-core'
 import { publicKey, createSignerFromKeypair, signerIdentity } from '@metaplex-foundation/umi'
 import { EXPIRATION_PERIODS, TIER_COLLECTIONS } from './config'
 import type { TierType } from './types'
+import { parsePrivateKey } from './utils'
 
-function parsePrivateKey(key: string): Uint8Array {
-  try {
-    return new Uint8Array(JSON.parse(key))
-  } catch {
-    return bs58.decode(key)
-  }
-}
-
+/**
+ * Renews a membership NFT by updating its expiration date.
+ *
+ * @param assetId - The NFT asset ID to renew
+ * @param tier - The membership tier
+ * @param currentExpiresAt - Current expiration timestamp (ms)
+ * @param originalIssuedAt - Original issuance timestamp (ms), defaults to renewedAt
+ * @returns Result object with success status and new expiration date
+ *
+ * @example
+ * const result = await renewMembershipNFT('abc123', 'bronze', Date.now(), Date.now())
+ */
 export async function renewMembershipNFT(
   assetId: string,
   tier: TierType,

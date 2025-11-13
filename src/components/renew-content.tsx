@@ -72,9 +72,7 @@ function RenewContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierCo
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-2">Renew or Upgrade</h1>
-        <p className="text-muted-foreground mb-8">
-          Extend your membership or upgrade to a higher tier
-        </p>
+        <p className="text-muted-foreground mb-8">Extend your membership or upgrade to a higher tier</p>
 
         {!account ? (
           <Card className="p-6">
@@ -112,8 +110,8 @@ function RenewContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierCo
                 {!membership.hasExpired && (
                   <div className="mb-6 p-3 bg-blue-500/10 text-blue-600 rounded-lg">
                     <p className="text-sm">
-                      ⏱️ {getDaysRemaining(membership.nft.expiresAt)} days remaining. 
-                      Renew now to preserve your remaining time!
+                      ⏱️ {getDaysRemaining(membership.nft.expiresAt)} days remaining. Renew now to preserve your
+                      remaining time!
                     </p>
                   </div>
                 )}
@@ -123,7 +121,11 @@ function RenewContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierCo
                   disabled={loading || success}
                   className="w-full px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50 font-semibold"
                 >
-                  {loading ? loadingMessage || 'Processing...' : success ? 'Renewed!' : `Renew ${tier} for ${tierConfig.price}`}
+                  {loading
+                    ? loadingMessage || 'Processing...'
+                    : success
+                      ? 'Renewed!'
+                      : `Renew ${tier} for ${tierConfig.price}`}
                 </button>
 
                 {(error || verifyError) && (
@@ -153,7 +155,7 @@ function RenewContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierCo
             {!membership?.nft && (
               <Card className="p-6">
                 <p className="text-muted-foreground">
-                  You don't have a {tier} membership to renew. Choose an option below to get started.
+                  You don&apos;t have a {tier} membership to renew. Choose an option below to get started.
                 </p>
               </Card>
             )}
@@ -224,4 +226,3 @@ function RenewContent({ tier, tierConfig }: { tier: TierType; tierConfig: TierCo
 }
 
 export { RenewContent }
-

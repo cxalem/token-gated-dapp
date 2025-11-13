@@ -1,5 +1,9 @@
 // Core domain types for the token-gated membership system
 
+/**
+ * Membership tier levels.
+ * Each tier provides different duration and feature access.
+ */
 export type TierType = 'bronze' | 'silver' | 'gold'
 
 export type TierConfig = {
@@ -10,6 +14,10 @@ export type TierConfig = {
   features: readonly string[]
 }
 
+/**
+ * NFT membership data with expiration tracking.
+ * Used throughout the app to represent user membership status.
+ */
 export interface NFTWithExpiration {
   tier: TierType
   assetId: string
@@ -20,4 +28,3 @@ export interface NFTWithExpiration {
   issuedAt?: number
   renewedAt?: number
 }
-

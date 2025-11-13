@@ -26,9 +26,7 @@ export function useSolana() {
     }
 
     const walletsApi = getWallets()
-    const rawWallet = walletsApi
-      .get()
-      .find((w: { name: string }) => w.name === walletUi.wallet?.name)
+    const rawWallet = walletsApi.get().find((w: { name: string }) => w.name === walletUi.wallet?.name)
 
     if (!rawWallet) {
       throw new Error('Could not find wallet in registry')
@@ -64,15 +62,12 @@ export function useSolana() {
       throw new Error('Wallet not connected')
     }
 
-    // Create authentication message
     const message = createClaimMessage(tier)
     const messageBytes = new TextEncoder().encode(message)
 
-    // Sign message with wallet
     const signatureBytes = await signMessage(messageBytes)
     const signature = bs58.encode(signatureBytes)
 
-    // Call mint API
     const response = await fetch('/api/nft/mint', {
       method: 'POST',
       headers: {
@@ -100,6 +95,13 @@ export function useSolana() {
     }
   }
 
+  /**
+   * Renew a membership NFT for the connected wallet
+   * @param tier - Tier type (bronze, silver, gold)
+   * @param assetId - NFT asset ID to renew
+   * @returns Renewal result with assetId, new expiresAt, and explorerUrl
+   * @throws Error if wallet is not connected or renewal fails
+   */
   const renewNFT = async (tier: string, assetId: string) => {
     if (!walletUi.account?.address) {
       throw new Error('Wallet not connected')

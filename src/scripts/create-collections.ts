@@ -1,23 +1,10 @@
 import { config } from 'dotenv'
-import bs58 from 'bs58'
 import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 import { createCollection, mplCore } from '@metaplex-foundation/mpl-core'
 import { generateSigner, createSignerFromKeypair, signerIdentity } from '@metaplex-foundation/umi'
-import { TIER_INFO } from '../lib/config'
-
+import { TIER_INFO } from '@/lib/config'
+import { parsePrivateKey } from '@/lib/utils'
 config({ path: '.env.local' })
-
-function parsePrivateKey(key: string): Uint8Array {
-  try {
-    return new Uint8Array(JSON.parse(key))
-  } catch {
-    try {
-      return bs58.decode(key)
-    } catch {
-      throw new Error('AUTHORITY_PRIVATE_KEY must be either a JSON array [1,2,3...] or base58 string')
-    }
-  }
-}
 
 async function createCollections() {
   console.log('🚀 Creating Metaplex Core Collections...\n')

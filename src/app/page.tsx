@@ -1,5 +1,4 @@
-import { Button } from '@/components/ui/button'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { TIER_INFO } from '@/lib/config'
 import type { TierType } from '@/lib/types'
 import Link from 'next/link'

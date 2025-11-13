@@ -1,33 +1,15 @@
-import bs58 from 'bs58'
 import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 import { create, mplCore } from '@metaplex-foundation/mpl-core'
-import {
-  generateSigner,
-  publicKey,
-  createSignerFromKeypair,
-  signerIdentity,
-} from '@metaplex-foundation/umi'
+import { generateSigner, publicKey, createSignerFromKeypair, signerIdentity } from '@metaplex-foundation/umi'
 import { TIER_COLLECTIONS, TIER_INFO, EXPIRATION_PERIODS } from './config'
 import type { TierType } from './types'
 import { verifyNFTAccess } from './verify-nft'
-
-function parsePrivateKey(key: string): Uint8Array {
-  try {
-    return new Uint8Array(JSON.parse(key))
-  } catch {
-    return bs58.decode(key)
-  }
-}
+import { parsePrivateKey } from './utils'
 
 export async function mintMembershipNFT(
   tier: TierType,
-  recipientAddress: string
-): Promise<{
-  success: boolean
-  assetId?: string
-  expiresAt?: number
-  error?: string
-}> {
+  recipientAddress: string,
+): Promise<{ success: boolean; assetId?: string; expiresAt?: number; error?: string }> {
   try {
     const rpcUrl = process.env.SOLANA_RPC_URL
     const authorityKey = process.env.AUTHORITY_PRIVATE_KEY
@@ -42,10 +24,10 @@ export async function mintMembershipNFT(
     }
 
     const umi = createUmi(rpcUrl).use(mplCore())
-    
+
     const secretKey = parsePrivateKey(authorityKey)
     const authorityKeypair = umi.eddsa.createKeypairFromSecretKey(secretKey)
-    
+
     umi.use(signerIdentity(createSignerFromKeypair(umi, authorityKeypair)))
 
     const asset = generateSigner(umi)
@@ -90,14 +72,12 @@ export async function mintMembershipNFT(
 
 export async function canMintNFT(
   walletAddress: string,
-  tier: TierType
+  tier: TierType,
 ): Promise<{ canMint: boolean; reason?: string }> {
   try {
     const { nfts } = await verifyNFTAccess(walletAddress)
 
     const existingNFT = nfts.find((nft) => nft.tier === tier)
-
-    console.log('existingNFT', existingNFT)
 
     if (existingNFT) {
       if (existingNFT.isExpired) {
@@ -116,10 +96,9 @@ export async function canMintNFT(
   } catch (error) {
     console.error('Can mint check error:', error)
     const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-    return { 
-      canMint: false, 
-      reason: `Cannot verify existing NFTs: ${errorMessage}. Please try again.` 
+    return {
+      canMint: false,
+      reason: `Cannot verify existing NFTs: ${errorMessage}. Please try again.`,
     }
   }
 }
-

@@ -1,6 +1,8 @@
 import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import bs58 from 'bs58'
 import type { TierType } from './types'
+import { TIER_INFO } from './config'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -53,20 +55,11 @@ export function truncateAddress(address: string, chars: number = 4): string {
 }
 
 export function getTierColor(tier: TierType): string {
-  const colors = {
-    bronze: '#CD7F32',
-    silver: '#C0C0C0',
-    gold: '#FFD700',
-  }
-  return colors[tier]
+  return TIER_INFO[tier].color
 }
 
 export function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1)
-}
-
-export function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 export function isValidSolanaAddress(address: string): boolean {
@@ -86,4 +79,12 @@ export function findAttributeValue(
   key: string,
 ): string | number | null | undefined {
   return attributes?.find((a) => a?.trait_type === key || a?.key === key)?.value
+}
+
+export function parsePrivateKey(key: string): Uint8Array {
+  try {
+    return new Uint8Array(JSON.parse(key))
+  } catch {
+    return bs58.decode(key)
+  }
 }

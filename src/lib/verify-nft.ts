@@ -27,6 +27,18 @@ type HeliusResponse = {
 
 const TIER_ADDRESSES = new Set(Object.values(TIER_COLLECTIONS))
 
+/**
+ * Finds the tier type for a given collection address.
+ * @param groupValue - The collection address to look up
+ * @returns The corresponding tier type, or 'unknown' if not found
+ */
+const findCollectionTier = (groupValue: string | null | undefined): TierType => {
+  if (!groupValue) return 'unknown' as TierType
+  
+  const entry = Object.entries(TIER_COLLECTIONS).find(([, address]) => address === groupValue)
+  return (entry?.[0] ?? 'unknown') as TierType
+}
+
 export async function verifyNFTAccess(walletAddress: string): Promise<{
   hasAccess: boolean
   nfts: NFTWithExpiration[]
@@ -77,8 +89,7 @@ export async function verifyNFTAccess(walletAddress: string): Promise<{
       itemsFound: data?.result?.items?.length ?? 0,
     })
 
-    const items = Array.isArray(data?.result?.items) ? data.result!.items! : []
-
+    const items = data?.result?.items && Array.isArray(data.result.items) ? data.result.items : []
     const now = Date.now()
 
     const nfts: NFTWithExpiration[] = items
@@ -90,8 +101,7 @@ export async function verifyNFTAccess(walletAddress: string): Promise<{
         const grouping = asset.grouping ?? []
         const groupValue = grouping.find((g) => g?.group_value && TIER_ADDRESSES.has(g.group_value))?.group_value
 
-        const tier = (Object.entries(TIER_COLLECTIONS).find(([, address]) => address === groupValue)?.[0] ??
-          'unknown') as TierType
+        const tier = findCollectionTier(groupValue)
 
         // Try Metaplex Core plugin attributes first, fallback to metadata attributes
         const attributes = asset.plugins?.attributes?.data?.attribute_list ?? asset.content?.metadata?.attributes
