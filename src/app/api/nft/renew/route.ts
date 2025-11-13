@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import bs58 from 'bs58'
-import { renewMembershipNFT, canRenewNFT } from '@/lib/update-nft'
+import { renewMembershipNFT } from '@/lib/update-nft'
 import { verifyWalletSignature } from '@/lib/solana-auth'
 import { verifySpecificNFT } from '@/lib/verify-nft'
 import type { TierType } from '@/lib/types'
@@ -49,18 +49,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { canRenew, reason } = await canRenewNFT(walletAddress, assetId)
-    
-    if (!canRenew) {
-      return NextResponse.json(
-        { error: reason || 'Cannot renew NFT' },
-        { status: 400 }
-      )
-    }
-
     const result = await renewMembershipNFT(
       assetId,
       tier as TierType,
+      nft.expiresAt,
       nft.issuedAt || Date.now()
     )
 

@@ -2,7 +2,7 @@ import { useWalletUi } from '@wallet-ui/react'
 import { useWalletUiGill } from '@wallet-ui/react-gill'
 import { getWallets } from '@wallet-standard/app'
 import { getSolanaSignMessageFeature } from './features'
-import { createClaimMessage } from '@/lib/solana-auth'
+import { createClaimMessage, createRenewalMessage } from '@/lib/solana-auth'
 import bs58 from 'bs58'
 
 /**
@@ -100,10 +100,50 @@ export function useSolana() {
     }
   }
 
+  const renewNFT = async (tier: string, assetId: string) => {
+    if (!walletUi.account?.address) {
+      throw new Error('Wallet not connected')
+    }
+
+    const message = createRenewalMessage(tier, assetId)
+    const messageBytes = new TextEncoder().encode(message)
+
+    const signatureBytes = await signMessage(messageBytes)
+    const signature = bs58.encode(signatureBytes)
+
+    const response = await fetch('/api/nft/renew', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        tier,
+        assetId,
+        walletAddress: walletUi.account.address,
+        signature,
+        message,
+      }),
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Failed to renew NFT')
+    }
+
+    return {
+      success: true,
+      assetId: data.assetId,
+      expiresAt: data.expiresAt,
+      explorerUrl: data.explorerUrl,
+    }
+  }
+
   return {
     ...walletUi,
     client,
     signMessage,
     mintNFT,
+    renewNFT,
   }
 }
