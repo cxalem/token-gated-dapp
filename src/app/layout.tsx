@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { AppProviders } from '@/components/app-providers'
 import React from 'react'
+import { WalletUI } from '@/components/wallet-ui'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Tokegateddapp',
@@ -11,8 +13,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`antialiased`}>
-        <AppProviders>{children}</AppProviders>
+      <body className={`antialiased px-10`}>
+        <AppProviders>
+          <nav className='flex justify-between items-center py-4'>
+            <Link href="/" className='text-xl font-bold'>Token Gated Dapp</Link>
+            <WalletUI />
+          </nav>
+          {children}
+        </AppProviders>
       </body>
     </html>
   )

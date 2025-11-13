@@ -1,26 +1,42 @@
-'use client'
+import { Button } from '@/components/ui/button'
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { TIER_INFO, TierType } from '@/lib/config'
+import Link from 'next/link'
 
-import { useSolana } from '@/components/solana/use-solana'
-import { WalletDropdown } from '@/components/wallet-dropdown'
-import { WalletDisconnect } from '@/components/wallet-disconnect'
-import { AppExplorerLink } from '@/components/app-explorer-link'
-import { ellipsify } from '@wallet-ui/react'
-import { ClusterDropdown } from '@/components/cluster-dropdown'
+function TierCard({ tier }: { tier: TierType }) {
+  return (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle className="text-2xl font-bold">{TIER_INFO[tier].name}</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4 justify-between h-full">
+        <div>
+          {TIER_INFO[tier].features.map((feature, index) => (
+            <p key={index} className="flex flex-col gap-2">
+              <span>{feature}</span>
+            </p>
+          ))}
+        </div>
+        <p className="text-sm text-muted-foreground">{TIER_INFO[tier].price}</p>
+        <Link
+          href={`/buy/${tier}`}
+          className="bg-primary text-center text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 duration-300"
+        >
+          Buy Now
+        </Link>
+      </CardContent>
+    </Card>
+  )
+}
 
 export default function Home() {
-  const { account } = useSolana()
   return (
     <div className="flex flex-col items-center my-12 gap-4">
-      <div className=" text-2xl ">gm.</div>
-      <ClusterDropdown />
-      {account ? (
-        <>
-          <WalletDisconnect />
-          <AppExplorerLink address={account.address} label={`Connected to ${ellipsify(account.address)}`} />
-        </>
-      ) : (
-        <WalletDropdown />
-      )}
+      <div className="flex mx-auto flex-col md:flex-row gap-4 w-full md:justify-center">
+        <TierCard tier="bronze" />
+        <TierCard tier="silver" />
+        <TierCard tier="gold" />
+      </div>
     </div>
   )
 }
